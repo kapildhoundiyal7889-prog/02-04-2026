@@ -1,0 +1,6 @@
+FROM nginx:latest
+LABEL maintainer="kapil dhoundiyal"
+RUN rm -rf /usr/share/nginx/html/*
+COPY nginx-page.html /usr/share/nginx/html/index.html
+CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 80

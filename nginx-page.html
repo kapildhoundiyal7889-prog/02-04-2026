@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Journey - A Time for Reflection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .reflection-section {
+            margin-bottom: 40px;
+        }
+
+        .reflection-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-left: 5px solid #f5576c;
+            padding-left: 15px;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: transform 0.3s;
+        }
+
+        .question-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-card h3 {
+            color: #f5576c;
+            margin-bottom: 15px;
+        }
+
+        .question-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            margin-top: 15px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f5576c;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f5576c;
+            color: #f5576c;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .resources {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .resources h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .resources ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .resources li {
+            margin: 10px 0;
+            color: #856404;
+        }
+
+        .next-steps {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .warning {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💔 Before You Decide 💔</h1>
+            <p>A Time for Reflection, Understanding, and Healing</p>
+        </div>
+
+        <div class="content">
+            <!-- Reflection Questions -->
+            <div class="reflection-section">
+                <h2>🤔 Questions to Consider</h2>
+                
+                <div class="question-card">
+                    <h3>What started this fight?</h3>
+                    <p>Take a moment to think about the root cause, not just the surface argument.</p>
+                    <textarea rows="3" id="question1" placeholder="Write your thoughts here..."></textarea>
+                </div>
+
+                <div class="question-card">
+                    <h3>What role did I play in this conflict?</h3>
+                    <p>Reflect on your own actions and words. What could you have done differently?</p>
+                    <textarea rows="3" id="question2" placeholder="Write your thoughts here..."></textarea>
+                </div>
+
+                <div class="question-card">
+                    <h3>What is my wife truly feeling right now?</h3>
+                    <p>Try to understand her perspective and emotions beyond the anger.</p>
+                    <textarea rows="3" id="question3" placeholder="Write your thoughts here..."></textarea>
+                </div>
+
+                <div class="question-card">
+                    <h3>What do we love about each other?</h3>
+                    <p>Remember the good times. What made you fall in love with her?</p>
+                    <textarea rows="3" id="question4" placeholder="Write your thoughts here..."></textarea>
+                </div>
+
+                <div class="question-card">
+                    <h3>Have we tried everything to fix this?</h3>
+                    <p>List all the steps you've taken to resolve conflicts before considering divorce.</p>
+                    <textarea rows="3" id="question5" placeholder="Write your thoughts here..."></textarea>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="saveReflections()">💾 Save My Reflections</button>
+                <button class="btn btn-secondary" onclick="showResources()">📚 Get Help & Resources</button>
+                <button class="btn btn-outline" onclick="showNextSteps()">📝 Suggested Next Steps</button>
+            </div>
+
+            <!-- Resources Section (Hidden initially) -->
+            <div id="resourcesSection" style="display: none;">
+                <div class="resources">
+                    <h3>📞 Professional Help Available</h3>
+                    <ul>
+                        <li>💑 <strong>Marriage Counselor:</strong> A neutral third party can help you communicate better</li>
+                        <li>📱 <strong>Relationship Hotlines:</strong> 24/7 support for couples in crisis</li>
+                        <li>📖 <strong>Books on Conflict Resolution:</strong> "The Seven Principles for Making Marriage Work" by John Gottman</li>
+                        <li>🌐 <strong>Online Therapy:</strong> BetterHelp, Talkspace, or local counseling services</li>
+                        <li>⏰ <strong>Take a Break:</strong> Sometimes stepping away for 24 hours can prevent rash decisions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Next Steps Section (Hidden initially) -->
+            <div id="nextStepsSection" style="display: none;">
+                <div class="next-steps">
+                    <h3>📋 Suggested Next Steps Before Divorce</h3>
+                    <ul style="margin-left: 20px; color: #155724;">
+                        <li>1️⃣ Take 24-48 hours to cool down before making major decisions</li>
+                        <li>2️⃣ Write down your feelings without blame (use "I feel" statements)</li>
+                        <li>3️⃣ Suggest couples therapy - it works for 70% of couples who try it</li>
+                        <li>4️⃣ Have a calm conversation when both are ready to listen</li>
+                        <li>5️⃣ Consider a trial separation before legal divorce</li>
+                        <li>6️⃣ Consult a marriage counselor before consulting a lawyer</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- The Truth About Divorce -->
+            <div class="reflection-section">
+                <h2>📊 Important Facts to Consider</h2>
+                <div class="question-card">
+                    <h3>💔 The Emotional Impact</h3>
+                    <p>Divorce affects not just you and your wife, but children, family, and friends. It's one of life's most stressful events.</p>
+                </div>
+                <div class="question-card">
+                    <h3>💰 The Financial Reality</h3>
+                    <p>Divorce can cost $15,000-$30,000 in legal fees alone, plus asset division, alimony, and separate living expenses.</p>
+                </div>
+                <div class="question-card">
+                    <h3>🕰️ Time for Healing</h3>
+                    <p>Research shows it takes 1-2 years to emotionally recover from divorce, while marriage counseling takes 3-6 months.</p>
+                </div>
+            </div>
+
+            <!-- Final Message -->
+            <div class="resources" style="background: #e7f3ff; border-left-color: #2196F3;">
+                <h3 style="color: #0c5460;">💝 A Final Thought</h3>
+                <p style="color: #0c5460;">Every marriage has difficult moments. The strongest couples are those who work through conflicts together. Before ending your marriage, make sure you've exhausted every possible way to save it. You fell in love for a reason - that reason might still be there, buried under the pain of recent fights.</p>
+                <p style="color: #0c5460; margin-top: 15px;"><strong>Remember:</strong> Divorce ends a marriage, but it doesn't end the pain. Healing begins with understanding, not separation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Save Confirmation -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <h3>📝 Reflections Saved</h3>
+            <p>Your thoughts have been saved to your browser. Take time to review them when you're calmer.</p>
+            <button class="btn btn-primary" style="margin-top: 20px;" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Save reflections to localStorage
+        function saveReflections() {
+            const reflections = {
+                q1: document.getElementById('question1').value,
+                q2: document.getElementById('question2').value,
+                q3: document.getElementById('question3').value,
+                q4: document.getElementById('question4').value,
+                q5: document.getElementById('question5').value,
+                date: new Date().toLocaleString()
+            };
+            
+            localStorage.setItem('marriageReflections', JSON.stringify(reflections));
+            document.getElementById('saveModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('saveModal').style.display = 'none';
+        }
+        
+        // Show resources section
+        function showResources() {
+            const resourcesSection = document.getElementById('resourcesSection');
+            if (resourcesSection.style.display === 'none') {
+                resourcesSection.style.display = 'block';
+                // Scroll to it
+                resourcesSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                resourcesSection.style.display = 'none';
+            }
+        }
+        
+        // Show next steps section
+        function showNextSteps() {
+            const nextStepsSection = document.getElementById('nextStepsSection');
+            if (nextStepsSection.style.display === 'none') {
+                nextStepsSection.style.display = 'block';
+                nextStepsSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                nextStepsSection.style.display = 'none';
+            }
+        }
+        
+        // Load saved reflections on page load
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('marriageReflections');
+            if (saved) {
+                const reflections = JSON.parse(saved);
+                if (reflections.q1) document.getElementById('question1').value = reflections.q1;
+                if (reflections.q2) document.getElementById('question2').value = reflections.q2;
+                if (reflections.q3) document.getElementById('question3').value = reflections.q3;
+                if (reflections.q4) document.getElementById('question4').value = reflections.q4;
+                if (reflections.q5) document.getElementById('question5').value = reflections.q5;
+            }
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('saveModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Warn before leaving if unsaved changes
+        let hasChanges = false;
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            textarea.addEventListener('input', () => {
+                hasChanges = true;
+            });
+        });
+        
+        window.addEventListener('beforeunload', (e) => {
+            if (hasChanges) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved reflections. Are you sure you want to leave?';
+            }
+        });
+    </script>
+</body>
+</html>

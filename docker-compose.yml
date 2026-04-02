@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: MYDOCKER
+    container_name: nginx-container
+    volumes:
+      - my-vol1:/usr/share/nginx/html
+    ports:
+      - "80:80"
+    networks:
+      - mynet
+    
+  apache2:
+    build: .
+    container_name: apache_container
+    volumes:
+      - my-vol1:/kapil
+    ports:
+      - "8080:80"
+    networks:
+      - mynet
+    stdin_open: true
+    tty: true
+    depends_on:
+      -  nginx 
+    restart: always   
+
+volumes:
+    my-vol1:
+      external: true 
+networks:
+    mynet:
+      external: true
+      name: my_first_network
+
