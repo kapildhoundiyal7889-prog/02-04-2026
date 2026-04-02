@@ -27,10 +27,11 @@ services:
     depends_on:
       -  nginx 
     restart: always   
-
+#Existing volume 
 volumes:
     my-vol1:
-      external: true 
+      external: true
+ #Existing Custom bridge Network     
 networks:
     mynet:
       external: true
